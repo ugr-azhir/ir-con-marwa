@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ir con Marwa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .app {
+      background: #1e1e1e;
+      border-radius: 20px;
+      padding: 25px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      background: #4CAF50;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .resultado {
+      margin-top: 20px;
+      font-size: 18px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <h1>🚗 Ir con Marwa</h1>
+
+  <label>¿Estás ocupado?</label>
+  <select id="ocupado">
+    <option value="1">Sí</option>
+    <option value="0">No</option>
+  </select>
+
+  <label>¿Dónde estás?</label>
+  <input type="text" id="origen" placeholder="Ej: Casa, Trabajo, Calle..." />
+
+  <button onclick="ejecutar()">Aceptar</button>
+
+  <div class="resultado" id="resultado"></div>
+</div>
+
+<script>
+  function ejecutar() {
+    const ocupado = document.getElementById("ocupado").value;
+    const origen = document.getElementById("origen").value || "tu ubicación";
+    const destino = "Casa Marwa";
+
+    const resultado = document.getElementById("resultado");
+
+    if (ocupado === "1") {
+      resultado.textContent = "Lo siento, otro día nos vemos 😢";
+    } else {
+      resultado.textContent = 
+        "Desplazándote de " + origen + 
+        " a " + destino + "... ❤️";
+    }
+  }
+</script>
+
+</body>
+</html>
+e
